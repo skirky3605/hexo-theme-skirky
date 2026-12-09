@@ -11,13 +11,12 @@ const plugins = [
   postcssPresetEnv({ stage: 0, browsers }),
   svgo(),
   cssnano({
-    preset: [
-      "advanced",
-      {
-        zindex: false,
-        discardUnused: { fontFace: false }
-      }
-    ]
+    preset: require("cssnano/presets/advanced"),
+    disable: ["zindex"],
+    options: {
+      discardUnused: { fontFace: false }
+    },
+    browserslist: { query: browsers }
   })
 ];
 
